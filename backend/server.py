@@ -143,6 +143,12 @@ def static_files(filename):
             return redirect("/login.html")
     return send_from_directory(FRONTEND_DIR, filename)
 
+@app.route("/health", methods=["GET", "HEAD"])
+def health_check():
+    return "OK", 200
+
+if __name__ == "__main__":
+    app.run()
 
 # ═══════════════════════════════════════════════════════════════
 #  AUTH ROUTES
